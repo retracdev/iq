@@ -1,0 +1,171 @@
+/* Pinks are sampled from the IQ Test logo, surfaces from the disclaimer mock-up. */
+:root {
+  --bg: #11141b;
+  --card: #26292f;
+  --line: #3b3a42;
+  --disabled: #2e3036;
+  --pink-pale: #ffeff7;
+  --pink-light: #ffd5e9;
+  --pink-soft: #fdc0de;
+  --pink: #ff9fcf;
+  --pink-deep: #f03e93;
+  --body: "Inter", system-ui, sans-serif;
+  --display: "Space Grotesk", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--pink-light);
+  font-family: var(--body);
+  line-height: 1.6;
+}
+
+h1, h2 {
+  font-family: var(--display);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1;
+}
+
+.lucide { display: block; flex: none; }
+:focus-visible { outline: 2px solid var(--pink); outline-offset: 4px; }
+
+/* ---------- Header ---------- */
+.site-header { padding: 24px; }
+.collection { display: inline-block; border-radius: 4px; }
+.collection img { display: block; width: 148px; height: auto; }
+
+/* ---------- Hero ---------- */
+.hero {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 24px 96px;
+  text-align: center;
+}
+.hero-icon { width: clamp(104px, 16vw, 144px); height: auto; }
+.hero-name { margin-top: 20px; color: var(--pink-soft); font-size: 18px; font-weight: 500; }
+h1 {
+  margin: 12px 0 36px;
+  color: var(--pink);
+  font-size: clamp(46px, 10vw, 112px);
+}
+.status { margin-top: 20px; min-height: 1.6em; color: var(--pink-soft); }
+
+/* ---------- Buttons ---------- */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 32px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--pink);
+  color: var(--bg);
+  font: 600 17px var(--body);
+  cursor: pointer;
+  transition: background .15s, color .15s;
+}
+.button:hover { background: var(--pink-soft); }
+.button:active { transform: translateY(1px); }
+.button .lucide { width: 20px; height: 20px; }
+.button:disabled {
+  transform: none;
+  background: var(--disabled);
+  color: #a98398;
+  cursor: not-allowed;
+}
+.button-wide { width: 100%; min-height: 48px; font-size: 16px; }
+
+/* ---------- Disclaimer ---------- */
+.disclaimer {
+  width: min(740px, calc(100% - 32px));
+  max-width: none;
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--card);
+  color: var(--pink-light);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.disclaimer::backdrop { background: rgba(17, 20, 27, .78); }
+body:has(.disclaimer[open]) { overflow: hidden; }
+.disclaimer-card { position: relative; padding: 24px 20px 20px; }
+
+.close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--pink-soft);
+  cursor: pointer;
+}
+.close:hover { background: var(--line); }
+.close .lucide { width: 20px; height: 20px; }
+.close:focus-visible { outline-offset: -2px; }
+
+.disclaimer-header {
+  padding-bottom: 30px;
+  border-bottom: 1px solid var(--line);
+  text-align: center;
+}
+.disclaimer-header .lucide { width: 32px; height: 32px; margin: 0 auto 16px; color: var(--pink); }
+.disclaimer-header h2 { color: var(--pink); font-size: clamp(30px, 6vw, 38px); }
+.disclaimer-header h2:focus { outline: none; }
+.disclaimer-header p { margin-top: 14px; color: var(--pink-soft); font-size: 15px; }
+
+.points { list-style: none; padding: 20px 0; border-bottom: 1px solid var(--line); }
+.points li { display: grid; grid-template-columns: 20px 1fr; column-gap: 10px; }
+.points li + li { margin-top: 14px; }
+.points .lucide { width: 20px; height: 20px; margin-top: 2px; color: var(--pink); }
+.points h3 { color: var(--pink-pale); font-size: 15px; font-weight: 600; }
+.points p { grid-column: 2; margin-top: 2px; font-size: 15px; }
+
+.agree {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 0 16px;
+  font-size: 15px;
+  line-height: 1.45;
+  cursor: pointer;
+}
+/* Kept over the circle, invisible, so it still takes focus and clicks. */
+.agree input { position: absolute; left: 0; width: 22px; height: 22px; opacity: 0; cursor: pointer; }
+.agree-mark {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border: 1.5px solid #a98398;
+  border-radius: 50%;
+}
+.agree-mark .lucide { width: 14px; height: 14px; stroke-width: 3; color: var(--bg); visibility: hidden; }
+.agree input:checked + .agree-mark { border-color: var(--pink); background: var(--pink); }
+.agree input:checked + .agree-mark .lucide { visibility: visible; }
+.agree input:focus-visible + .agree-mark { outline: 2px solid var(--pink); outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .button { transition: none; }
+  .button:active { transform: none; }
+}
