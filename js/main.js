@@ -1,13 +1,14 @@
+import { startTest } from "./test.js";
+
 const dialog = document.getElementById("disclaimer");
 const form = document.getElementById("disclaimer-form");
 const agree = document.getElementById("agree");
 const begin = document.getElementById("begin");
-const status = document.getElementById("status");
+const hero = document.getElementById("hero");
 
 document.getElementById("start").addEventListener("click", () => {
   form.reset();
   begin.disabled = true;
-  status.textContent = "";
   dialog.showModal();
   dialog.scrollTop = 0;
 });
@@ -22,6 +23,9 @@ form.addEventListener("submit", (event) => {
   event.preventDefault();
   if (!agree.checked) return;
   dialog.close();
-  // Placeholder: the test itself starts here once it's built.
-  status.textContent = "The test isn't ready yet. Check back soon.";
+  hero.hidden = true;
+  startTest(() => {
+    hero.hidden = false;
+    document.getElementById("start").focus();
+  });
 });
